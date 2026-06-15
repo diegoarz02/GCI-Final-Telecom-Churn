@@ -84,7 +84,7 @@ Python · pandas · NumPy · scikit-learn · XGBoost · SHAP · Matplotlib · Se
 
 ## Related
 
-Other GCI work: [GCI World 2026 — NFL Draft Prediction](https://github.com/diegoarz02/GCI) (competition).
+Other GCI work: [GCI World 2026 — NFL Draft Prediction](https://github.com/diegoarz02/GCI-Competition-NFL-Draft) (competition).
 
 ## Author
 
