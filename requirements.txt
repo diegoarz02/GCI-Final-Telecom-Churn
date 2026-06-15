@@ -1,0 +1,10 @@
+# solution.ipynb dependencies (tested with Python 3.13).
+# Versions are the ones used to produce the saved outputs; results are reproducible
+# via random_state=42. On Google Colab these are already available (pip install xgboost shap if needed).
+numpy==2.4.6
+pandas==2.3.3
+matplotlib==3.11.0
+seaborn==0.13.2
+scikit-learn==1.9.0
+xgboost==3.2.0
+shap==0.52.0

@@ -1,0 +1,149 @@
+{
+  "data": {
+    "n_customers": 100000,
+    "n_features": 100,
+    "churn_rate": 0.4956
+  },
+  "missing_top": {
+    "numbcars": 49.37,
+    "dwllsize": 38.31,
+    "HHstatin": 37.92,
+    "ownrent": 33.71,
+    "dwlltype": 31.91,
+    "lor": 30.19,
+    "income": 25.44,
+    "adults": 23.02,
+    "infobase": 22.08,
+    "hnd_webcap": 10.19
+  },
+  "eda_takeaways": [
+    "Churners' equipment is older: ~421 vs ~363 days.",
+    "Churners show a larger recent usage drop: change_mou ~-23 vs ~-5.",
+    "Churners use less overall (lower mou_Mean) and carry cheaper handsets (lower hnd_price).",
+    "Customer-care calls are slightly lower for churners \u2014 churn here is disengagement, not complaints.",
+    "Many columns are near-duplicates (avg*/mou*/revenue variants); no single feature separates churn."
+  ],
+  "hypotheses": [
+    "Ageing handsets drive churn -> equipment upgrade offers should lift retention.",
+    "A drop in a customer's own usage precedes churn -> a usage-decline trigger catches risk early.",
+    "Churn is disengagement, not complaint-driven -> proactive outreach beats reactive service fixes."
+  ],
+  "models": {
+    "baseline_accuracy": 0.5044,
+    "logreg": {
+      "accuracy": 0.5916,
+      "roc_auc": 0.6265,
+      "precision": 0.5898,
+      "recall": 0.5778,
+      "f1": 0.5838
+    },
+    "random_forest": {
+      "accuracy": 0.6217,
+      "roc_auc": 0.6771,
+      "precision": 0.612,
+      "recall": 0.647,
+      "f1": 0.629
+    },
+    "xgboost": {
+      "accuracy": 0.6346,
+      "roc_auc": 0.6912,
+      "precision": 0.6294,
+      "recall": 0.639,
+      "f1": 0.6342
+    }
+  },
+  "xgboost_cv_roc_auc": 0.6423,
+  "chosen_model": "xgboost",
+  "top_features_gain": [
+    [
+      "handset_age_bucket",
+      103.16
+    ],
+    [
+      "usage_drop_flag",
+      32.24
+    ],
+    [
+      "months",
+      24.95
+    ],
+    [
+      "refurb_new",
+      24.28
+    ],
+    [
+      "eqpdays",
+      20.54
+    ],
+    [
+      "hnd_price",
+      14.07
+    ],
+    [
+      "mou_Mean",
+      11.95
+    ],
+    [
+      "asl_flag",
+      11.76
+    ],
+    [
+      "totmrc_Mean",
+      11.17
+    ],
+    [
+      "uniqsubs",
+      11.12
+    ]
+  ],
+  "actionable_levers": [
+    "equipment age",
+    "recent usage decline",
+    "handset value",
+    "recurring charge"
+  ],
+  "non_actionable": [
+    "tenure (months)",
+    "credit class",
+    "geography",
+    "demographics"
+  ],
+  "economics": {
+    "assumptions": {
+      "monthly_arpu": 58.72,
+      "contribution_margin": 0.3,
+      "lifetime_months": 24,
+      "offer_cost": 50,
+      "offer_success_rate": 0.3,
+      "base_size": 100000,
+      "value_per_save": 422.78,
+      "target_pct": 0.1
+    },
+    "expected_customers_retained": 2368,
+    "revenue_saved": 1001548,
+    "campaign_cost": 500000,
+    "net_impact": 501548,
+    "roi": 1.0,
+    "roi_pct": 100.0,
+    "return_multiple": 2.0,
+    "net_impact_random": 128620
+  },
+  "figures": [
+    "outputs/figures/fig_01_churn_balance.png",
+    "outputs/figures/fig_02_missingness.png",
+    "outputs/figures/fig_03_driver_separation.png",
+    "outputs/figures/fig_04_eqpdays_change_mou.png",
+    "outputs/figures/fig_05_corr_heatmap.png",
+    "outputs/figures/fig_06_confusion_matrix.png",
+    "outputs/figures/fig_07_roc_curve.png",
+    "outputs/figures/fig_08_feature_importance.png",
+    "outputs/figures/fig_09_shap_summary.png",
+    "outputs/figures/fig_10_roi_curve.png"
+  ],
+  "tables": [
+    "outputs/tables/driver_means.csv",
+    "outputs/tables/missingness_top20.csv",
+    "outputs/tables/model_comparison.csv",
+    "outputs/tables/roi_by_threshold.csv"
+  ]
+}
